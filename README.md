@@ -56,9 +56,12 @@
 ## 📁 구조
 
 ```
-NEXT.md                  다음에 풀 문제 (Claude Code가 `끝` 때 작성)
-notes/<유형>.md          유형별 개념 노트
-2026-12/02/README.md     그날 문제 + 결과
-2026-12/02/문제이름.cpp
-2026-12/02/SQL_문제이름.sql
+README.md · CLAUDE.md · NEXT.md · today.sh · done.sh
+notes/                     유형별 개념 노트
+problems/
+  └─ 2026-12/
+      └─ 02/
+          ├─ README.md         그날 문제 + 결과
+          ├─ 문제이름.cpp
+          └─ SQL_문제이름.sql
 ```

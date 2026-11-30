@@ -3,17 +3,17 @@
 set -e
 cd "$(dirname "$0")"
 days=(일 월 화 수 목 금 토)
-dir="$(date +%Y-%m)/$(date +%d)"
+dir="problems/$(date +%Y-%m)/$(date +%d)"
 mkdir -p "$dir"
 if [ ! -f "$dir/README.md" ]; then
   if [ -s NEXT.md ]; then
-    P="$(sed "s#](notes/#](../../notes/#g" NEXT.md)"
+    P="$(sed "s#](notes/#](../../../notes/#g" NEXT.md)"
   else
     P="(정해진 문제 없음 — Claude Code에서 \`시작\`이라고 하면 정해줌)"
   fi
   D="$(date +%Y-%m-%d) (${days[$(date +%w)]})" P="$P" \
     awk '{ if ($0 == "__PROBLEMS__") print ENVIRON["P"]; else { gsub(/__DATE__/, ENVIRON["D"]); print } }' \
-    TEMPLATE.md > "$dir/README.md"
+    problems/_template.md > "$dir/README.md"
 fi
 echo "📂 $dir"
 echo
