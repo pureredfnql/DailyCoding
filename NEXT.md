@@ -1,0 +1,12 @@
+> 📚 학습 구간 · 스택/큐 · 코딩 1 + SQL 1 (30~40분)
+> 개념 노트: [notes/stack-queue.md](notes/stack-queue.md) — 풀기 전에 5분만 읽기
+
+| 구분 | 문제 | 링크 |
+|---|---|---|
+| 코딩 | [프로그래머스] 같은 숫자는 싫어 | https://school.programmers.co.kr/learn/courses/30/lessons/12906 |
+| SQL | [프로그래머스] SQL 고득점 Kit · SELECT에서 안 푼 첫 문제 | https://school.programmers.co.kr/learn/challenges?tab=sql_practice_kit |
+
+**같은 숫자는 싫어**
+- 쓰는 것: 스택 (또는 `vector`를 스택처럼)
+- 접근: "지금까지 남긴 결과"를 쌓아간다고 생각해. 새 숫자를 넣을지는 맨 위 값만 보면 정할 수 있어.
+- 팁: 비어 있을 때 `top()`/`back()`을 부르면 안 되니까 `empty()`부터 확인.
