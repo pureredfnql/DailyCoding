@@ -7,7 +7,7 @@ dir="$(date +%Y-%m)/$(date +%d)"
 mkdir -p "$dir"
 if [ ! -f "$dir/README.md" ]; then
   if [ -s NEXT.md ]; then
-    P="$(cat NEXT.md)"
+    P="$(sed "s#](notes/#](../../notes/#g" NEXT.md)"
   else
     P="(정해진 문제 없음 — Claude Code에서 \`시작\`이라고 하면 정해줌)"
   fi
