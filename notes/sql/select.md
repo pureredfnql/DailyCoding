@@ -26,6 +26,8 @@ FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
 | "중복 없이" | `DISTINCT` |
 | "날짜를 2022-01-01 형식으로" | `DATE_FORMAT(d, '%Y-%m-%d')` |
 | "소수점 N째 자리에서 반올림" / "N째 자리까지 출력" | `ROUND(x, N-1)` / `ROUND(x, N)` |
+| "평균", "합계", "몇 개" (결과가 한 줄) | `AVG` / `SUM` / `COUNT` |
+| "컬럼명은 ~로 지정" | `AS 별칭` |
 
 ## 문법 정리 (MySQL)
 
@@ -57,6 +59,29 @@ LIMIT 3;
 - 지문 해석: "소수점 **셋째 자리에서** 반올림" = 둘째 자리까지 남김 → `ROUND(x, 2)`. "첫째 자리에서 반올림" → `ROUND(x, 0)` 또는 `ROUND(x)`.
 - `TRUNCATE`는 `n`을 빼먹으면 에러. 버림을 정수로 하려면 `TRUNCATE(x, 0)` 또는 `FLOOR(x)` (음수에서는 둘이 다름: `FLOOR(-2.5)` = `-3`, `TRUNCATE(-2.5, 0)` = `-2`).
 - 평균처럼 계산 결과를 반올림할 때는 함수로 감싼다: `ROUND(AVG(SCORE), 1) AS AVG_SCORE` — 별칭을 지문대로 붙이는 것 잊지 말기.
+
+### 집계 함수 맛보기 — 결과를 한 줄로 (자세한 건 12/7 집계 함수 주제)
+
+| 함수 | 하는 일 |
+|---|---|
+| `AVG(col)` | 평균 |
+| `SUM(col)` | 합계 |
+| `COUNT(*)` / `COUNT(col)` | 행 개수 / `col`이 NULL 아닌 행 개수 |
+| `MAX(col)` / `MIN(col)` | 최댓값 / 최솟값 |
+
+- 실행 순서대로: `WHERE`로 행을 먼저 거른 **뒤** 남은 행들로 계산한다. → "~인 것들의 평균"은 조건을 `WHERE`에.
+- `GROUP BY` 없이 집계 함수를 쓰면 결과는 **딱 한 줄**.
+- `AVG`, `SUM`은 NULL인 행을 빼고 계산한다.
+- 함수는 겹쳐 쓸 수 있다: 안쪽부터 계산 → `ROUND(AVG(col), 1)`.
+- 계산 결과 컬럼은 이름이 `ROUND(AVG(col), 1)`처럼 지저분하게 나온다 → 지문이 정한 이름으로 `AS 별칭`.
+- 키워드·함수는 대소문자 상관없이 동작하지만(`avg` = `AVG`), 읽기 쉽게 **대문자**로 통일하자.
+
+```sql
+-- 3학년 학생의 평균 점수를 소수점 첫째 자리까지 (가상의 STUDENT 테이블)
+SELECT ROUND(AVG(SCORE), 1) AS AVG_SCORE
+FROM STUDENT
+WHERE GRADE = 3;
+```
 
 예시 (가상의 테이블 `STUDENT(ID, NAME, GRADE, SCORE, JOIN_DATE)`):
 
