@@ -25,6 +25,7 @@ FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
 | "상위 N개", "가장 ~한 하나" | `ORDER BY` + `LIMIT N` |
 | "중복 없이" | `DISTINCT` |
 | "날짜를 2022-01-01 형식으로" | `DATE_FORMAT(d, '%Y-%m-%d')` |
+| "소수점 N째 자리에서 반올림" / "N째 자리까지 출력" | `ROUND(x, N-1)` / `ROUND(x, N)` |
 
 ## 문법 정리 (MySQL)
 
@@ -41,6 +42,21 @@ LIMIT 3;
 - 날짜 일부 꺼내기: `YEAR(d)`, `MONTH(d)`, `DAY(d)`
 - 날짜 형식 바꾸기: `DATE_FORMAT(d, '%Y-%m-%d')` (`%Y` 4자리 연도, `%m` 월, `%d` 일)
 - 문자열은 작은따옴표 `'...'`
+
+### 소수점 반올림 · 올림 · 버림
+
+| 함수 | 하는 일 | 예시 → 결과 |
+|---|---|---|
+| `ROUND(x, n)` | 소수점 **n자리까지** 남기고 반올림 | `ROUND(3.14159, 2)` → `3.14` |
+| `ROUND(x)` | 정수로 반올림 (`n = 0`과 같음) | `ROUND(2.5)` → `3` |
+| `ROUND(x, -n)` | 정수 부분 n자리에서 반올림 | `ROUND(1234, -2)` → `1200` |
+| `CEIL(x)` / `CEILING(x)` | 올림 (정수) | `CEIL(2.1)` → `3` |
+| `FLOOR(x)` | 내림 (정수) | `FLOOR(2.9)` → `2` |
+| `TRUNCATE(x, n)` | 소수점 n자리까지 **버림** (n 필수) | `TRUNCATE(3.789, 1)` → `3.7` |
+
+- 지문 해석: "소수점 **셋째 자리에서** 반올림" = 둘째 자리까지 남김 → `ROUND(x, 2)`. "첫째 자리에서 반올림" → `ROUND(x, 0)` 또는 `ROUND(x)`.
+- `TRUNCATE`는 `n`을 빼먹으면 에러. 버림을 정수로 하려면 `TRUNCATE(x, 0)` 또는 `FLOOR(x)` (음수에서는 둘이 다름: `FLOOR(-2.5)` = `-3`, `TRUNCATE(-2.5, 0)` = `-2`).
+- 평균처럼 계산 결과를 반올림할 때는 함수로 감싼다: `ROUND(AVG(SCORE), 1) AS AVG_SCORE` — 별칭을 지문대로 붙이는 것 잊지 말기.
 
 예시 (가상의 테이블 `STUDENT(ID, NAME, GRADE, SCORE, JOIN_DATE)`):
 
@@ -90,3 +106,4 @@ ORDER BY [1차 기준] [ASC|DESC], [2차 기준] [ASC|DESC];
 
 | 날짜 | 문제 | 구간 | 결과 |
 |---|---|---|---|
+| 12/01 | 평균 일일 대여 요금 구하기 | 📚 학습 | ✅ |

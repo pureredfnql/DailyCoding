@@ -95,3 +95,4 @@ vector<int> nextGreater(const vector<int>& a) {
 
 | 날짜 | 문제 | 구간 | 결과 |
 |---|---|---|---|
+| 12/01 | 같은 숫자는 싫어 | 📚 학습 | ✅ |
