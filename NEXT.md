@@ -4,5 +4,5 @@
 
 | 구분 | 문제 | 링크 |
 |---|---|---|
-| 문제 1 | [프로그래머스] 기능개발 | https://school.programmers.co.kr/learn/courses/30/lessons/42586 |
-| SQL | [프로그래머스] 흉부외과 또는 일반외과 의사 목록 출력하기 | https://school.programmers.co.kr/learn/courses/30/lessons/132203 |
+| 문제 1 | [프로그래머스] 프로세스 | https://school.programmers.co.kr/learn/courses/30/lessons/42587 |
+| SQL | [프로그래머스] 조건에 맞는 도서 리스트 출력하기 | https://school.programmers.co.kr/learn/courses/30/lessons/144853 |
