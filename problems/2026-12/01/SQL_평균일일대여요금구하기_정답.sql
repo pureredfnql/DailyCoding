@@ -1,0 +1,6 @@
+-- 의도: WHERE로 SUV만 거른 뒤 AVG → ROUND로 정수 반올림, 별칭 AVERAGE_FEE
+-- 내 풀이와 차이: 없음. 키워드만 대문자로 통일.
+
+SELECT ROUND(AVG(DAILY_FEE)) AS AVERAGE_FEE
+FROM CAR_RENTAL_COMPANY_CAR
+WHERE CAR_TYPE = 'SUV';
