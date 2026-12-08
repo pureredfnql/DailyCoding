@@ -4,15 +4,15 @@
 
 | 구분 | 문제 | 링크 |
 |---|---|---|
-| 코딩 | [프로그래머스] 더 맵게 | https://school.programmers.co.kr/learn/courses/30/lessons/42626 |
-| SQL | [프로그래머스] 최댓값 구하기 | https://school.programmers.co.kr/learn/courses/30/lessons/59415 |
+| 코딩 | [LeetCode] 1046. Last Stone Weight | https://leetcode.com/problems/last-stone-weight/ |
+| SQL | [프로그래머스] 가격이 제일 비싼 식품의 정보 출력하기 | https://school.programmers.co.kr/learn/courses/30/lessons/131115 |
 
-**더 맵게 (코딩)**
-- 쓰는 것: 최소 힙 (`priority_queue<int, vector<int>, greater<int>>`)
-- 접근: 매번 가장 작은 두 개가 필요하고, 섞은 결과를 다시 넣어야 하니 정렬 한 번으론 안 된다 → 최소 힙. 노트의 "패턴 1: 두 개 꺼내서 합쳐 다시 넣기" 참고.
-- 팁: 아무리 섞어도 안 되는 경우(원소가 1개 남았는데 아직 기준 미만)는 `-1`. 꺼내기 전에 `size()`부터 확인.
+**1046. Last Stone Weight (코딩)**
+- 쓰는 것: 최대 힙 (`priority_queue<int>` 기본)
+- 접근: 매번 가장 무거운 두 개가 필요하고 결과를 다시 넣으니 힙. 노트의 "패턴 1: 두 개 꺼내서 합쳐 다시 넣기"를 최대 힙 버전으로.
+- 팁: LeetCode는 `class Solution`의 `lastStoneWeight(vector<int>& stones)`만 채우면 된다. 두 돌이 같으면 아무것도 안 넣고, 다 없어지면 `0`.
 
-**최댓값 구하기 (SQL)**
-- 쓰는 것: `MAX()` · `AS 별칭`
-- 접근: 출력이 "값 하나"인지 "행 정보"인지 먼저 구분 → 이번엔 값 하나. 노트의 "문법 정리" 표 참고.
-- 팁: 날짜 컬럼에도 `MAX`가 된다 (가장 최근 = 가장 큰 날짜). 별칭은 지문대로.
+**가격이 제일 비싼 식품의 정보 출력하기 (SQL)**
+- 쓰는 것: `MAX()` + 서브쿼리 (또는 `ORDER BY` + `LIMIT 1`)
+- 접근: 이번엔 값 하나가 아니라 "그 행의 모든 정보" → 노트의 "최댓값 '행' 찾기" 부분 참고.
+- 팁: `SELECT *, MAX(PRICE)`처럼 섞으면 다른 컬럼은 최댓값 행 것이 아니다.
