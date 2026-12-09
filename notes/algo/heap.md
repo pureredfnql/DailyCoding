@@ -109,7 +109,8 @@ priority_queue<pair<int, int>, vector<pair<int, int>>, Cmp> pq;
 - (다른 방법) `while (pq.top() < K)`로 성공 조건을 반복문 조건에 올리면 `while(true)` + `break`보다 짧다. 섞은 값이 커질 수 있으니 `long long` 힙이 안전 (12/08 더 맵게)
 
 ### 최대 힙으로 "가장 큰 두 개 꺼내기" 반복
-- 기본 `priority_queue<int>`가 최대 힙. 두 개 꺼내 차이가 0이 아닐 때만 다시 넣고, `size() > 1`인 동안 반복. 끝나면 비었으면 `0`, 아니면 `top()` (12/09 Last Stone Weight)
+- 기본 `priority_queue<int>`가 최대 힙. 반복문 맨 위에서 종료 조건부터: `size() == 1`이면 `top()`, `size() == 0`이면 `0` → 아니면 두 개 꺼내 차이가 0보다 클 때만 다시 넣기 (12/09 Last Stone Weight)
+- (다른 방법) `while (pq.size() > 1)`로 돌리고 끝난 뒤 `pq.empty() ? 0 : pq.top()` 한 줄로 반환 (12/09 Last Stone Weight)
 
 ## 푼 문제
 
